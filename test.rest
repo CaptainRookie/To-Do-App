@@ -1,0 +1,147 @@
+### Base URL
+@baseUrl = http://localhost:3000
+
+### 1. Get Welcome Message and API Documentation
+GET {{baseUrl}}/
+
+###
+
+### 2. Get All Tasks (Initially Empty)
+GET {{baseUrl}}/tasks
+
+###
+
+### 3. Create First Task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Learn Golang",
+  "description": "Complete Go tutorial and build a project",
+  "completed": false
+}
+
+###
+
+### 4. Create Second Task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Master Fiber Framework",
+  "description": "Build REST APIs with Fiber",
+  "completed": false
+}
+
+###
+
+### 5. Create Third Task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Deploy Application",
+  "description": "Deploy to production server",
+  "completed": false
+}
+
+###
+
+### 6. Get All Tasks (Should Show 3 Tasks)
+GET {{baseUrl}}/tasks
+
+###
+
+### 7. Get Specific Task by ID (Task ID: 1)
+GET {{baseUrl}}/tasks/1
+
+###
+
+### 8. Update Task (Update Task ID: 1)
+PUT {{baseUrl}}/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Master Golang",
+  "description": "Complete advanced Go concepts and best practices",
+  "completed": false
+}
+
+###
+
+### 9. Toggle Task Completion (Mark Task 1 as Complete)
+PATCH {{baseUrl}}/tasks/1/complete
+
+###
+
+### 10. Toggle Task Completion Again (Mark Task 1 as Incomplete)
+PATCH {{baseUrl}}/tasks/1/complete
+
+###
+
+### 11. Mark Task 2 as Complete
+PATCH {{baseUrl}}/tasks/2/complete
+
+###
+
+### 12. Get All Tasks (Check Updated Status)
+GET {{baseUrl}}/tasks
+
+###
+
+### 13. Get Non-Existent Task (Should Return 404)
+GET {{baseUrl}}/tasks/999
+
+###
+
+### 14. Create Task Without Title (Should Fail - Validation)
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "description": "This task has no title",
+  "completed": false
+}
+
+###
+
+### 15. Update Non-Existent Task (Should Return 404)
+PUT {{baseUrl}}/tasks/999
+Content-Type: application/json
+
+{
+  "title": "Non-existent task",
+  "description": "This should fail"
+}
+
+###
+
+### 16. Delete Task (Delete Task ID: 3)
+DELETE {{baseUrl}}/tasks/3
+
+###
+
+### 17. Get All Tasks After Deletion
+GET {{baseUrl}}/tasks
+
+###
+
+### 18. Delete Non-Existent Task (Should Return 404)
+DELETE {{baseUrl}}/tasks/999
+
+###
+
+### 19. Create Task with Only Title (Description Optional)
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Quick Task"
+}
+
+###
+
+### 20. Get Final State of All Tasks
+GET {{baseUrl}}/tasks
+
+###
